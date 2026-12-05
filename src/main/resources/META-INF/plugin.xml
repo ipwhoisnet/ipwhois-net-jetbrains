@@ -1,0 +1,53 @@
+<idea-plugin>
+    <id>net.ipwhois.lookup</id>
+    <name>IPWHOIS.net IP Lookup</name>
+    <vendor email="info@ipwhois.net" url="https://ipwhois.net">IPWHOIS.net</vendor>
+
+    <description><![CDATA[
+<p>Logs, firewall rules, nginx configs and incident notes are full of IP addresses.
+This plugin tells you who is behind one without leaving the IDE.</p>
+
+<p><b>Hover an IP address.</b> Rest the mouse on any public IPv4 or IPv6 address in an editor
+or in the Run console and a small card shows:</p>
+<ul>
+  <li>the network that owns it and its AS number</li>
+  <li>the organization, when it differs from the network name</li>
+  <li>city, region and country</li>
+  <li>the type of network: hosting, ISP, mobile, business, education and so on</li>
+  <li>whether the address is on the IPWHOIS.net blacklist</li>
+  <li>a link to the full report on ipwhois.net</li>
+</ul>
+
+<p><b>Look up anything.</b> Select an IP, a domain or a URL and choose
+<i>Look Up IP or Domain</i> from the right-click menu or <i>Tools</i>.
+With nothing selected it asks for an address.</p>
+
+<p>No sign-up: 200 lookups a day from your connection. A free API key from
+<a href="https://ipwhois.net/account/api">ipwhois.net</a> raises it to 1,000.
+Private and reserved addresses are recognised locally and never sent.
+Only the address you hover or look up is sent, never the file or its contents.</p>
+]]></description>
+
+    <change-notes><![CDATA[
+<p>1.0.0: first release. Hover card for public IP addresses in editors and consoles, lookup action for IPs, domains and URLs, optional API key.</p>
+]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <postStartupActivity implementation="net.ipwhois.lookup.IpHoverStartup"/>
+        <applicationConfigurable parentId="tools" instance="net.ipwhois.lookup.IpwhoisConfigurable"
+                                 id="net.ipwhois.lookup.settings" displayName="IPWHOIS.net"/>
+        <notificationGroup id="IPWHOIS.net" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action id="net.ipwhois.lookup.LookUp" class="net.ipwhois.lookup.LookupAction"
+                text="Look Up IP or Domain" description="Look up an IP address, domain or URL on IPWHOIS.net"
+                icon="/icons/ipwhois.svg">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ConsoleEditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
