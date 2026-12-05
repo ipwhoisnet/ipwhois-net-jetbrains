@@ -27,12 +27,12 @@ jobs:
           gradle-version: current
       - name: Test and build
         run: gradle test buildPlugin --no-configuration-cache
-      - name: Verify against recent IDEs
-        run: gradle verifyPlugin --no-configuration-cache
       - uses: actions/upload-artifact@v4
         with:
           name: plugin
           path: build/distributions/*.zip
+      - name: Verify against recent IDEs
+        run: gradle verifyPlugin --no-configuration-cache
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
