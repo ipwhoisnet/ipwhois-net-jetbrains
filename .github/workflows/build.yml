@@ -20,7 +20,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.14.3'
+          gradle-version: current
       - name: Test and build
         run: gradle test buildPlugin --no-configuration-cache
       - name: Verify against recent IDEs
